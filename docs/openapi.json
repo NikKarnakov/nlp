@@ -1,0 +1,536 @@
+{
+  "components": {
+    "schemas": {
+      "Comparison": {
+        "properties": {
+          "accuracy_percent": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Accuracy Percent",
+            "type": "number"
+          },
+          "accuracy_score": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Accuracy Score",
+            "type": "number"
+          },
+          "alignment": {
+            "items": {
+              "$ref": "#/components/schemas/Step"
+            },
+            "title": "Alignment",
+            "type": "array"
+          },
+          "edit_distance": {
+            "title": "Edit Distance",
+            "type": "integer"
+          },
+          "left_ending": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Left Ending",
+            "type": "array"
+          },
+          "method": {
+            "title": "Method",
+            "type": "string"
+          },
+          "normalization": {
+            "title": "Normalization",
+            "type": "integer"
+          },
+          "right_ending": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Right Ending",
+            "type": "array"
+          },
+          "stress_match": {
+            "title": "Stress Match",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "accuracy_score",
+          "accuracy_percent",
+          "method",
+          "left_ending",
+          "right_ending",
+          "stress_match",
+          "edit_distance",
+          "normalization",
+          "alignment"
+        ],
+        "title": "Comparison",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Input": {
+        "additionalProperties": false,
+        "properties": {
+          "left": {
+            "examples": [
+              [
+                "о",
+                "з",
+                "ы"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 128,
+            "minItems": 1,
+            "title": "Left",
+            "type": "array"
+          },
+          "left_stress": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Номер ударной гласной с нуля",
+            "title": "Left Stress"
+          },
+          "method": {
+            "default": "levenshtein-v1",
+            "enum": [
+              "levenshtein-v1",
+              "stress-v2"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "right": {
+            "examples": [
+              [
+                "о",
+                "с",
+                "ы"
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 128,
+            "minItems": 1,
+            "title": "Right",
+            "type": "array"
+          },
+          "right_stress": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Номер ударной гласной с нуля",
+            "title": "Right Stress"
+          }
+        },
+        "required": [
+          "left",
+          "right"
+        ],
+        "title": "Input",
+        "type": "object"
+      },
+      "MatchAccuracy": {
+        "properties": {
+          "accuracy_percent": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Accuracy Percent",
+            "type": "number"
+          },
+          "accuracy_score": {
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Accuracy Score",
+            "type": "number"
+          },
+          "has_score": {
+            "title": "Has Score",
+            "type": "boolean"
+          },
+          "rhyme_match_id": {
+            "format": "uuid",
+            "title": "Rhyme Match Id",
+            "type": "string"
+          },
+          "word_1": {
+            "title": "Word 1",
+            "type": "string"
+          },
+          "word_2": {
+            "title": "Word 2",
+            "type": "string"
+          }
+        },
+        "required": [
+          "accuracy_score",
+          "accuracy_percent",
+          "rhyme_match_id",
+          "word_1",
+          "word_2",
+          "has_score"
+        ],
+        "title": "MatchAccuracy",
+        "type": "object"
+      },
+      "Priorities": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Priority"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "Priorities",
+        "type": "object"
+      },
+      "Priority": {
+        "properties": {
+          "config_id": {
+            "format": "uuid",
+            "title": "Config Id",
+            "type": "string"
+          },
+          "in_progress_count": {
+            "title": "In Progress Count",
+            "type": "integer"
+          },
+          "pending_count": {
+            "title": "Pending Count",
+            "type": "integer"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priority"
+          },
+          "task_type": {
+            "title": "Task Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "config_id",
+          "task_type",
+          "priority",
+          "pending_count",
+          "in_progress_count"
+        ],
+        "title": "Priority",
+        "type": "object"
+      },
+      "Step": {
+        "properties": {
+          "left": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Left"
+          },
+          "operation": {
+            "enum": [
+              "match",
+              "replace",
+              "insert",
+              "delete"
+            ],
+            "title": "Operation",
+            "type": "string"
+          },
+          "right": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Right"
+          }
+        },
+        "required": [
+          "left",
+          "right",
+          "operation"
+        ],
+        "title": "Step",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "title": "Рифмы · Poetry API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/moderation/priorities": {
+      "get": {
+        "operationId": "priorities_api_v1_moderation_priorities_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "only_active",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Only Active",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 500,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Priorities"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "8.4 · Приоритеты типов сообщений",
+        "tags": [
+          "8.4 · Модерация"
+        ]
+      }
+    },
+    "/api/v1/rhymes/accuracy": {
+      "post": {
+        "description": "Без номера ударения передавайте окончание от ударной гласной. С номером — транскрипцию целиком.",
+        "operationId": "compute_accuracy_api_v1_rhymes_accuracy_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comparison"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Сопоставить две транскрипции",
+        "tags": [
+          "6.2.2 · Точность рифмы"
+        ]
+      }
+    },
+    "/api/v1/rhymes/{rhyme_match_id}/accuracy": {
+      "get": {
+        "operationId": "match_accuracy_api_v1_rhymes__rhyme_match_id__accuracy_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "rhyme_match_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Rhyme Match Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MatchAccuracy"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "6.2.2 · Точность сохранённой рифмы",
+        "tags": [
+          "6.2.2 · Точность рифмы"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Проверка соединения с PostgreSQL"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Созвучие · Анализ рифм</title><link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/app.js"></script></head>
+<body><header><strong>◖◗ Созвучие</strong><a href="/docs">Документация API ↗</a></header>
+<main><nav><button id="analyze" aria-pressed="true">Анализ рифм</button><button id="moderate" aria-pressed="false">Модерация</button></nav>
+<section id="rhymes"><h1>Точность рифмы</h1>
+<p>Введите звуки через пробел. Начните с ударной гласной или укажите её номер в полной транскрипции.</p>
+<div class="grid"><form id="calc">
+<div class="pair"><label>Первая транскрипция<input id="left" required value="м а р о з ы"></label><label>Гласная №<input id="ls" type="number" min="1" value="2"></label></div>
+<div class="pair"><label>Вторая транскрипция<input id="right" required value="с л о з ы"></label><label>Гласная №<input id="rs" type="number" min="1" value="1"></label></div>
+<label>Метод<select id="method"><option value="levenshtein-v1">Расстояние Левенштейна</option><option value="stress-v2">С учётом веса ударной гласной</option></select></label>
+<button>Сравнить окончания</button></form>
+<article id="result" aria-live="polite"></article></div>
+<h2>Сохранённая оценка</h2><p>Значение из базы может отличаться от расчёта выше. Сравнение не меняет запись.</p>
+<form id="saved"><label>Идентификатор пары<input id="match" required value="d0000000-0000-0000-0000-000000000001"></label>
+<button>Найти в базе</button><output id="record"></output></form></section>
+<section id="queue" hidden><h1>Приоритеты сообщений</h1><p>Сначала показаны типы с самым высоким приоритетом. Выберите строку, чтобы увидеть идентификатор типа для модуля 8.3.</p>
+<form id="access"><label>Токен модератора<input type="password" id="token" autocomplete="off" required></label>
+<label><input type="checkbox" id="active"> Только с открытыми задачами</label>
+<button>Показать очередь</button> <button type="button" class="light" id="logout">Выйти</button></form>
+<div id="items" aria-live="polite"></div><output id="choice"></output>
+<div id="pages" hidden><button class="light" id="prev">Назад</button> <button class="light" id="next">Далее</button></div>
+</section><footer>Обработка естественного языка · 6.2.2 / 8.4</footer></main></body></html>

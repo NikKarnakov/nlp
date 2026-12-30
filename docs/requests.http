@@ -1,0 +1,27 @@
+@base = http://127.0.0.1:8000
+@id = d0000000-0000-0000-0000-000000000001
+
+### Готовность БД
+GET {{base}}/health
+
+### Сохранённая оценка
+GET {{base}}/api/v1/rhymes/{{id}}/accuracy
+
+### Полные транскрипции
+POST {{base}}/api/v1/rhymes/accuracy
+Content-Type: application/json
+
+{"left":["м","а","р","о","з","ы"],"left_stress":1,"right":["с","л","а","з","ы"],"right_stress":0,"method":"stress-v2"}
+
+### Подготовленные окончания
+POST {{base}}/api/v1/rhymes/accuracy
+Content-Type: application/json
+
+{"left":["о","з","ы"],"right":["о","с","ы"]}
+
+### Только открытые категории локального демо
+GET {{base}}/api/v1/moderation/priorities?only_active=true&limit=10&offset=0
+Authorization: Bearer demo-local-only
+
+### Проверка отказа без авторизации
+GET {{base}}/api/v1/moderation/priorities
